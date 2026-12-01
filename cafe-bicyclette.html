@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Bicyclette — Jeu de Rôle en Français</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE',
+            parchment: '#F2E9D8',
+            espresso: '#2C1E16',
+            mocha: '#4A3528',
+            burgundy: '#8C2D2B',
+            terracotta: '#C85A32',
+            sage: '#4E6E58',
+            gold: '#D49A3A',
+            bistroBlue: '#2B4C65'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #2C1E16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(#E3D7C3 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .bistro-card {
+      background: #FFFDF9;
+      border: 2px solid #E2D4BE;
+      box-shadow: 0 10px 25px -5px rgba(44, 30, 22, 0.08), 0 4px 10px -6px rgba(44, 30, 22, 0.05);
+    }
+
+    .menu-paper {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F8F1E3 100%);
+      border: 2px solid #D5C3A6;
+    }
+
+    .btn-bistro {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-bistro:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(44, 30, 22, 0.14);
+    }
+    .btn-bistro:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s ease-out forwards;
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px) scale(0.95); }
+      50% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-14px) scale(1.08); }
+    }
+    .steam-1 { animation: steamRise 2.4s infinite ease-in-out; }
+    .steam-2 { animation: steamRise 2.4s infinite ease-in-out 0.8s; }
+    .steam-3 { animation: steamRise 2.4s infinite ease-in-out 1.6s; }
+
+    @keyframes pulseAudio {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .audio-playing {
+      animation: pulseAudio 0.9s infinite ease-in-out;
+      background-color: #D49A3A !important;
+      color: #2C1E16 !important;
+      border-color: #2C1E16 !important;
+    }
+
+    /* Custom scrollbar for drawers */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F2E9D8; }
+    ::-webkit-scrollbar-thumb { background: #C7B293; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A68E6B; }
+
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      #certificate-card {
+        border: 4px double #2C1E16 !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print sticky top-0 z-30 bg-espresso text-cream shadow-md border-b-4 border-burgundy">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-burgundy flex items-center justify-center border-2 border-gold shadow-inner shrink-0">
+          <!-- Bicycle SVG Icon -->
+          <svg class="w-6 h-6 text-cream" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5"/>
+            <circle cx="18.5" cy="17.5" r="3.5"/>
+            <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-xl leading-tight tracking-wide text-cream">Café Bicyclette</h1>
+          <p class="text-[11px] sm:text-xs text-parchment/80">Simulation de sortie scolaire • Edmonton</p>
+        </div>
+      </div>
+
+      <!-- Status & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- Politeness Stars Counter -->
+        <div class="flex items-center gap-1.5 bg-mocha/90 px-2.5 py-1.5 rounded-full border border-gold/40 text-xs sm:text-sm font-semibold" title="Étoiles de politesse">
+          <span class="text-gold text-base">★</span>
+          <span id="hud-stars">0</span>
+          <span class="hidden md:inline text-parchment/80 text-xs">Politesse</span>
+        </div>
+
+        <!-- Scaffold / English Hint Toggle -->
+        <button id="toggle-help-btn" onclick="toggleHelpMode()" class="btn-bistro flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white border border-white/20">
+          <span id="help-icon">💡</span>
+          <span id="help-label">Aide EN: ON</span>
+        </button>
+
+        <!-- Menu Modal Button -->
+        <button onclick="openModal('menu-modal')" class="btn-bistro flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gold text-espresso shadow">
+          <span>📋</span>
+          <span>Le Menu</span>
+        </button>
+
+        <!-- Phrasebook Modal Button -->
+        <button onclick="openModal('phrasebook-modal')" class="btn-bistro flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-burgundy text-cream border border-cream/20 shadow">
+          <span>💬</span>
+          <span class="hidden sm:inline">Boîte à phrases</span>
+          <span class="sm:hidden">Phrases</span>
+        </button>
+
+        <!-- Voice Settings Button -->
+        <button onclick="openModal('voice-modal')" class="btn-bistro flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-mocha text-parchment border border-white/20" title="Paramètres de la voix française">
+          <span>🎙️</span>
+          <span class="hidden md:inline">Voix</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div id="progress-container" class="hidden bg-mocha/70 border-t border-white/10 px-4 py-1.5">
+      <div class="max-w-4xl mx-auto flex items-center justify-between text-xs text-parchment gap-2">
+        <span id="step-title" class="font-semibold text-gold">Étape 1 / 5 : L’arrivée</span>
+        <div class="flex-1 max-w-xs sm:max-w-md bg-espresso rounded-full h-2 overflow-hidden border border-white/10">
+          <div id="step-progress-bar" class="bg-gold h-full transition-all duration-500" style="width: 20%"></div>
+        </div>
+        <span id="hud-student-badge" class="truncate max-w-[130px] text-parchment/90">Élève</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== STAGE 0: WELCOME & SETUP ==================== -->
+    <section id="stage-0" class="animate-pop">
+      <div class="bistro-card rounded-3xl p-5 sm:p-8 md:p-10 relative overflow-hidden">
+        <!-- Decorative Awning Top Strip -->
+        <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-burgundy via-terracotta to-burgundy"></div>
+
+        <div class="grid md:grid-cols-12 gap-6 items-center mt-2">
+          <!-- Left Welcome Pitch -->
+          <div class="md:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-gold/40 text-xs font-bold uppercase tracking-wider text-burgundy">
+              <span>🇫🇷</span> Sortie Éducative • La Cité Francophone
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+              Bienvenue au <span class="text-burgundy italic">Café Bicyclette</span> !
+            </h2>
+            <p class="text-mocha text-base sm:text-lg leading-relaxed">
+              Prépare-toi pour ta sortie au restaurant ! Pratique comment commander ton repas, utiliser des formules de politesse et payer l’addition en français.
+            </p>
+            <p class="help-en text-sm text-bistroBlue bg-bistroBlue/10 px-3.5 py-2 rounded-xl border border-bistroBlue/20">
+              <strong>English tip:</strong> Get ready for your field trip! Practice ordering your meal politely in French. Click the speaker icons <span class="font-bold">🔊</span> anywhere to hear the French pronunciation.
+            </p>
+
+            <!-- Student Setup Form -->
+            <div class="space-y-4 pt-2">
+              <div>
+                <label for="student-name-input" class="block text-sm font-bold text-espresso mb-1">
+                  1. Quel est ton prénom ? <span class="help-en font-normal text-mocha/80">(What is your first name?)</span>
+                </label>
+                <input type="text" id="student-name-input" placeholder="Écris ton prénom ici (ex. Alex, Maya)..."
+                  class="w-full px-4 py-3 rounded-xl border-2 border-[#D5C3A6] bg-white text-espresso font-medium focus:outline-none focus:border-burgundy transition" />
+              </div>
+
+              <!-- Server Choice -->
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">
+                  2. Choisis ton serveur / ta serveuse <span class="help-en font-normal text-mocha/80">(Choose your server)</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="selectServer('Camille')" id="btn-server-Camille"
+                    class="server-select-btn p-3 rounded-xl border-2 border-burgundy bg-burgundy/10 flex items-center gap-3 text-left transition">
+                    <span class="text-2xl">👩‍🍳</span>
+                    <div>
+                      <div class="font-bold text-espresso">Camille</div>
+                      <div class="text-xs text-mocha">Serveuse souriante</div>
+                    </div>
+                  </button>
+                  <button type="button" onclick="selectServer('Marc')" id="btn-server-Marc"
+                    class="server-select-btn p-3 rounded-xl border-2 border-[#D5C3A6] bg-white hover:bg-parchment/50 flex items-center gap-3 text-left transition">
+                    <span class="text-2xl">👨‍🍳</span>
+                    <div>
+                      <div class="font-bold text-espresso">Marc</div>
+                      <div class="text-xs text-mocha">Serveur accueillant</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dietary Mission / Preference Card -->
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">
+                  3. Mission alimentaire <span class="help-en font-normal text-mocha/80">(Optional dietary preference challenge)</span>
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <button type="button" onclick="selectDiet('none')" id="diet-none"
+                    class="diet-btn px-3 py-2 rounded-xl border-2 border-burgundy bg-burgundy/10 text-xs sm:text-sm font-semibold text-espresso text-left">
+                    🍽️ Aucune restriction
+                  </button>
+                  <button type="button" onclick="selectDiet('halal')" id="diet-halal"
+                    class="diet-btn px-3 py-2 rounded-xl border-2 border-[#D5C3A6] bg-white text-xs sm:text-sm font-semibold text-espresso text-left">
+                    🌙 Option Halal
+                  </button>
+                  <button type="button" onclick="selectDiet('vegetarian')" id="diet-vegetarian"
+                    class="diet-btn px-3 py-2 rounded-xl border-2 border-[#D5C3A6] bg-white text-xs sm:text-sm font-semibold text-espresso text-left">
+                    🥗 Végétarien
+                  </button>
+                  <button type="button" onclick="selectDiet('vegan')" id="diet-vegan"
+                    class="diet-btn px-3 py-2 rounded-xl border-2 border-[#D5C3A6] bg-white text-xs sm:text-sm font-semibold text-espresso text-left">
+                    🌱 Option Végane
+                  </button>
+                  <button type="button" onclick="selectDiet('gf')" id="diet-gf"
+                    class="diet-btn px-3 py-2 rounded-xl border-2 border-[#D5C3A6] bg-white text-xs sm:text-sm font-semibold text-espresso text-left">
+                    🌾 Sans gluten (GF)
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-3 flex flex-wrap items-center gap-3">
+                <button onclick="startSimulation()"
+                  class="btn-bistro w-full sm:w-auto px-8 py-4 rounded-2xl bg-burgundy hover:bg-[#732220] text-cream font-bold text-lg shadow-lg flex items-center justify-center gap-2">
+                  <span>Entrer au Café Bicyclette</span>
+                  <span>🚲 →</span>
+                </button>
+                <button onclick="openModal('menu-modal')"
+                  class="btn-bistro w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-parchment hover:bg-[#E7D8BE] text-espresso font-semibold text-sm border border-[#CBB898]">
+                  📋 Voir le menu d'abord
+                </button>
+              </div>
+              <p id="setup-error" class="hidden text-sm font-semibold text-burgundy">⚠️ N'oublie pas d'écrire ton prénom avant d'entrer !</p>
+            </div>
+          </div>
+
+          <!-- Right Bistro Illustration -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full max-w-xs bg-parchment rounded-3xl p-5 border-2 border-[#D5C3A6] text-center shadow-inner animate-float">
+              <!-- Custom Café Storefront SVG -->
+              <svg viewBox="0 0 260 220" class="w-full h-auto drop-shadow-sm">
+                <!-- Sky / Patio -->
+                <rect x="10" y="10" width="240" height="200" rx="20" fill="#FDF8EF"/>
+                <!-- Patio String Lights -->
+                <path d="M20 35 Q130 60 240 35" stroke="#4A3528" stroke-width="2" fill="none"/>
+                <circle cx="55" cy="43" r="4" fill="#F6C453"/>
+                <circle cx="95" cy="48" r="4" fill="#F6C453"/>
+                <circle cx="135" cy="49" r="4" fill="#F6C453"/>
+                <circle cx="175" cy="47" r="4" fill="#F6C453"/>
+                <circle cx="210" cy="41" r="4" fill="#F6C453"/>
+                <!-- Café Building -->
+                <rect x="35" y="65" width="190" height="120" rx="8" fill="#EFE2CC" stroke="#4A3528" stroke-width="2.5"/>
+                <!-- Striped Awning -->
+                <path d="M28 85 L232 85 L222 108 L38 108 Z" fill="#8C2D2B" stroke="#4A3528" stroke-width="2"/>
+                <path d="M62 85 L68 108 L95 108 L92 85 Z" fill="#FAF6EE"/>
+                <path d="M120 85 L120 108 L146 108 L146 85 Z" fill="#FAF6EE"/>
+                <path d="M174 85 L171 108 L198 108 L204 85 Z" fill="#FAF6EE"/>
+                <!-- Signboard -->
+                <rect x="65" y="54" width="130" height="24" rx="6" fill="#2C1E16" stroke="#D49A3A" stroke-width="2"/>
+                <text x="130" y="70" text-anchor="middle" fill="#FAF6EE" font-family="Georgia, serif" font-size="11" font-weight="bold">CAFÉ BICYCLETTE</text>
+                <!-- Door & Windows -->
+                <rect x="112" y="122" width="36" height="63" rx="4" fill="#2B4C65" stroke="#4A3528" stroke-width="2"/>
+                <rect x="52" y="122" width="44" height="40" rx="4" fill="#D9E8F5" stroke="#4A3528" stroke-width="2"/>
+                <rect x="164" y="122" width="44" height="40" rx="4" fill="#D9E8F5" stroke="#4A3528" stroke-width="2"/>
+                <!-- Vintage Bicycle Parked Outside -->
+                <g transform="translate(48, 158)">
+                  <circle cx="15" cy="24" r="11" fill="none" stroke="#8C2D2B" stroke-width="2.5"/>
+                  <circle cx="53" cy="24" r="11" fill="none" stroke="#8C2D2B" stroke-width="2.5"/>
+                  <path d="M15 24 L29 12 L45 12 L53 24 M29 12 L34 24 L15 24 M45 12 L42 6 L48 6 M27 8 L32 8" stroke="#2C1E16" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <!-- Basket with Baguette -->
+                  <rect x="46" y="8" width="10" height="8" rx="1.5" fill="#C88A4B"/>
+                  <line x1="49" y1="8" x2="54" y2="2" stroke="#D49A3A" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- Ground -->
+                <line x1="20" y1="185" x2="240" y2="185" stroke="#4A3528" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="mt-2 text-xs font-semibold text-mocha">
+                8627 Rue Marie-Anne Gaboury (91 St), Edmonton
+              </div>
+              <button type="button" onclick="openModal('voice-modal')" id="voice-status-pill"
+                class="mt-2 inline-flex items-center gap-1.5 text-xs bg-white hover:bg-gold/20 px-3 py-1 rounded-full border border-[#D5C3A6] text-espresso font-medium transition">
+                <span>🎙️</span> <span id="voice-status-text">Voix française naturelle</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DYNAMIC SIMULATION STAGE CONTAINER ==================== -->
+    <section id="simulation-container" class="hidden space-y-5">
+      <!-- Mission Reminder Banner (Shown if student picked a dietary restriction) -->
+      <div id="diet-banner" class="hidden bg-bistroBlue text-white px-4 py-2.5 rounded-2xl shadow flex items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🎯</span>
+          <span id="diet-banner-text">Ta mission : Choisis un repas adapté !</span>
+        </div>
+        <button onclick="openModal('menu-modal')" class="underline font-bold hover:text-gold shrink-0">Vérifier le menu</button>
+      </div>
+
+      <!-- Main Roleplay Card -->
+      <div id="scene-card" class="bistro-card rounded-3xl p-5 sm:p-8 animate-pop">
+        <!-- Injected dynamically per stage -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: LE MENU CAFÉ BICYCLETTE ==================== -->
+  <div id="menu-modal" class="fixed inset-0 z-50 hidden bg-espresso/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="menu-paper w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-pop">
+      <!-- Modal Header -->
+      <div class="bg-espresso text-cream px-5 py-4 flex items-center justify-between border-b-4 border-burgundy">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🚲</span>
+          <div>
+            <h3 class="font-display font-bold text-xl text-cream">Menu — Café Bicyclette</h3>
+            <p class="text-xs text-gold font-semibold">Choix de repas : 16 $ / élève • Ajout dessert : + 4,50 $</p>
+          </div>
+        </div>
+        <button onclick="closeModal('menu-modal')" class="w-9 h-9 rounded-full bg-mocha hover:bg-burgundy text-cream font-bold flex items-center justify-center text-lg transition">✕</button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
+        <p class="text-xs sm:text-sm text-mocha bg-white/80 p-3 rounded-xl border border-[#D5C3A6]">
+          💡 <strong>Astuce :</strong> Clique sur le bouton <span class="font-bold text-burgundy">🔊 Écouter</span> à côté d'un plat pour entendre sa prononciation en français !
+        </p>
+
+        <!-- Main Meals Section -->
+        <div>
+          <div class="flex items-center justify-between border-b-2 border-burgundy pb-1.5 mb-3">
+            <h4 class="font-display font-bold text-lg text-burgundy">Choix de repas</h4>
+            <span class="px-3 py-0.5 rounded-full bg-burgundy text-cream text-xs font-bold">16 $ / élève</span>
+          </div>
+          <div id="menu-modal-meals" class="grid sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Desserts Section -->
+        <div>
+          <div class="flex items-center justify-between border-b-2 border-terracotta pb-1.5 mb-3">
+            <h4 class="font-display font-bold text-lg text-terracotta">Desserts (Ajout)</h4>
+            <span class="px-3 py-0.5 rounded-full bg-terracotta text-white text-xs font-bold">+ 4,50 $</span>
+          </div>
+          <div id="menu-modal-desserts" class="grid sm:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Beverages Note -->
+        <div class="bg-bistroBlue/10 border border-bistroBlue/30 rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🥤</span>
+          <div>
+            <h5 class="font-bold text-sm text-bistroBlue uppercase tracking-wide">Breuvages</h5>
+            <p class="text-sm text-espresso">Des choix de canettes de boissons gazeuses pourront être distribués lors de l’arrivée des élèves (ou de l'eau).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-parchment px-5 py-3 border-t border-[#D5C3A6] flex justify-end">
+        <button onclick="closeModal('menu-modal')" class="btn-bistro px-6 py-2 rounded-xl bg-espresso text-cream font-semibold text-sm">Fermer le menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: BOÎTE À PHRASES (PHRASEBOOK) ==================== -->
+  <div id="phrasebook-modal" class="fixed inset-0 z-50 hidden bg-espresso/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#FFFDF9] border-2 border-[#D5C3A6] w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-pop">
+      <div class="bg-burgundy text-cream px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💬</span>
+          <div>
+            <h3 class="font-display font-bold text-xl">Boîte à phrases utiles</h3>
+            <p class="text-xs text-parchment/90">Expressions essentielles au restaurant</p>
+          </div>
+        </div>
+        <button onclick="closeModal('phrasebook-modal')" class="w-9 h-9 rounded-full bg-espresso/40 hover:bg-espresso text-cream font-bold flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <div id="phrasebook-list" class="p-4 sm:p-6 overflow-y-auto space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="bg-parchment px-5 py-3 border-t border-[#D5C3A6] flex justify-end">
+        <button onclick="closeModal('phrasebook-modal')" class="btn-bistro px-6 py-2 rounded-xl bg-burgundy text-cream font-semibold text-sm">Continuer le jeu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TEACHER VOICE & AI NARRATION SETTINGS ==================== -->
+  <div id="voice-modal" class="fixed inset-0 z-50 hidden bg-espresso/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#FFFDF9] border-2 border-[#D5C3A6] w-full max-w-lg rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-pop">
+      <div class="bg-espresso text-cream px-5 py-4 flex items-center justify-between border-b-4 border-gold">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎙️</span>
+          <div>
+            <h3 class="font-display font-bold text-lg">French Voice Settings (Teacher Setup)</h3>
+            <p class="text-xs text-parchment/80">Choose browser neural voice or enable Gemini AI Voice</p>
+          </div>
+        </div>
+        <button onclick="closeModal('voice-modal')" class="w-8 h-8 rounded-full bg-mocha hover:bg-burgundy text-cream font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto max-h-[75vh] text-sm">
+        <!-- Option A: Built-in High-Quality Neural Browser Voice -->
+        <div class="bg-parchment/60 p-3.5 rounded-2xl border border-[#D5C3A6] space-y-2">
+          <div class="font-bold text-espresso flex items-center justify-between">
+            <span>1. Built-in Natural French Voice (No key needed)</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sage/20 text-sage font-bold">Active</span>
+          </div>
+          <p class="text-xs text-mocha">
+            Automatically selects the smoothest neural French voice installed on this device (such as <em>Google Français</em>, <em>Microsoft Denise/Henri</em>, or <em>Apple Amélie/Thomas</em>).
+          </p>
+          <div>
+            <label for="browser-voice-select" class="block text-xs font-bold text-espresso mb-1">Detected French Voices on this Device:</label>
+            <select id="browser-voice-select" onchange="selectCustomBrowserVoice(this.value)"
+              class="w-full px-3 py-2 rounded-xl border border-[#CBB898] bg-white text-xs font-medium text-espresso">
+              <option value="auto">✨ Auto-select best smooth French voice</option>
+            </select>
+          </div>
+          <button type="button" onclick="speakFrench('Bonjour ! Bienvenue au Café Bicyclette ! Qu’est-ce que tu voudrais commander ?', this, true)"
+            class="btn-bistro px-3.5 py-1.5 rounded-xl bg-espresso text-cream text-xs font-bold">
+            🔊 Test French Voice
+          </button>
+        </div>
+
+        <!-- Option B: Optional Gemini AI Voice Key for Hosted Websites -->
+        <div class="bg-bistroBlue/10 p-3.5 rounded-2xl border border-bistroBlue/30 space-y-2">
+          <div class="font-bold text-bistroBlue">2. Unlock Studio-Quality Gemini AI Voice (Optional)</div>
+          <p class="text-xs text-espresso leading-relaxed">
+            When hosted on Netlify or GitHub, external sites don't automatically include Google's AI key. To get the exact smooth Gemini AI voice on your public website, paste a free key from <a href="https://aistudio.google.com/apikey" target="_blank" class="underline font-bold text-burgundy">aistudio.google.com</a> below:
+          </p>
+          <div class="flex gap-2">
+            <input type="password" id="teacher-api-key-input" placeholder="Paste Gemini API key (AIza...)..."
+              class="flex-1 px-3 py-2 rounded-xl border border-[#CBB898] bg-white text-xs text-espresso focus:outline-none focus:border-burgundy" />
+            <button type="button" onclick="saveTeacherApiKey()"
+              class="btn-bistro px-4 py-2 rounded-xl bg-burgundy text-cream text-xs font-bold shrink-0">
+              Save Key
+            </button>
+          </div>
+          <div id="api-key-feedback" class="text-xs font-semibold text-sage"></div>
+        </div>
+      </div>
+
+      <div class="bg-parchment px-5 py-3 border-t border-[#D5C3A6] flex justify-end">
+        <button onclick="closeModal('voice-modal')" class="btn-bistro px-5 py-2 rounded-xl bg-espresso text-cream font-semibold text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT GAME ENGINE ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. CAFÉ BICYCLETTE MENU DATA & PHRASEBOOK
+    // ---------------------------------------------------------
+    const MEALS = [
+      {
+        id: 'poutine',
+        name: "La P’tite Poutine",
+        articleName: "la P’tite Poutine",
+        emoji: "🍟",
+        desc: "Bœuf, sauce brune et fromage en grains",
+        enDesc: "Beef, brown gravy, and cheese curds",
+        tags: ["GF"]
+      },
+      {
+        id: 'rigatonis',
+        name: "Les Rigatonis Crémeux",
+        articleName: "les Rigatonis Crémeux",
+        emoji: "🍝",
+        desc: "Pâtes rigatoni, sauce à la crème et gruyère",
+        enDesc: "Rigatoni pasta, cream sauce, and gruyère cheese",
+        tags: ["Vegan disponible", "Végétarien"],
+        options: [
+          { id: 'regular', label: "Version régulière (sauce à la crème et gruyère)", phrase: "(version régulière)" },
+          { id: 'vegan', label: "Option végane (sans produits laitiers)", phrase: "(version végane)" }
+        ]
+      },
+      {
+        id: 'penne',
+        name: "Les Penne à la Tomate",
+        articleName: "les Penne à la Tomate",
+        emoji: "🍅",
+        desc: "Pâtes penne, sauce marinara et parmesan",
+        enDesc: "Penne pasta, marinara sauce, and parmesan",
+        tags: ["Vegan disponible", "Végétarien"],
+        options: [
+          { id: 'regular', label: "Version régulière (avec parmesan)", phrase: "(avec parmesan)" },
+          { id: 'vegan', label: "Option végane (sans parmesan)", phrase: "(version végane)" }
+        ]
+      },
+      {
+        id: 'croque',
+        name: "Le P’tit Croque",
+        articleName: "le P’tit Croque",
+        emoji: "🥪",
+        desc: "Jambon et gruyère (ou tomates et gruyère)",
+        enDesc: "Ham and gruyère (or tomatoes and gruyère)",
+        tags: [],
+        options: [
+          { id: 'jambon', label: "Jambon et gruyère", phrase: "au jambon et gruyère" },
+          { id: 'tomates', label: "Tomates et gruyère (végétarien)", phrase: "aux tomates et gruyère" }
+        ]
+      },
+      {
+        id: 'wrap',
+        name: "Le Wrap au poulet",
+        articleName: "le Wrap au poulet",
+        emoji: "🌯",
+        desc: "Salade de poulet, servi froid, avec croustilles",
+        enDesc: "Chicken salad wrap, served cold, with chips",
+        tags: ["Halal"]
+      },
+      {
+        id: 'cesar',
+        name: "La P’tite César",
+        articleName: "la P’tite César",
+        emoji: "🥗",
+        desc: "Salade César au poulet, sans bacon",
+        enDesc: "Chicken Caesar salad, no bacon",
+        tags: ["GF", "Halal"]
+      },
+      {
+        id: 'poulet',
+        name: "Le P’tit Poulet",
+        articleName: "le P’tit Poulet",
+        emoji: "🍗",
+        desc: "Poulet frit, trempette crémeuse et crudités",
+        enDesc: "Fried chicken, creamy dip, and raw veggies",
+        tags: ["Halal"]
+      },
+      {
+        id: 'samosas',
+        name: "Les P’tits Samosas",
+        articleName: "les P’tits Samosas",
+        emoji: "🥟",
+        desc: "Samosas végétariens, salsa de tomates et crudités",
+        enDesc: "Vegetarian samosas, tomato salsa, and raw veggies",
+        tags: ["Végétarien"]
+      }
+    ];
+
+    const DESSERTS = [
+      {
+        id: 'chocolatine',
+        name: "Chocolatine",
+        orderPhrase: "une chocolatine, s'il vous plaît",
+        emoji: "🥐",
+        desc: "Croissant au chocolat",
+        enDesc: "Chocolate croissant",
+        tags: ["Végétarien"]
+      },
+      {
+        id: 'glace',
+        name: "Crème glacée",
+        orderPhrase: "une crème glacée, s'il vous plaît",
+        emoji: "🍨",
+        desc: "Chocolat, vanille, fraise — svp spécifiez",
+        enDesc: "Chocolate, vanilla, strawberry — please specify",
+        tags: ["Végétarien"],
+        flavours: [
+          { id: 'chocolat', label: "Au chocolat", phrase: "Je voudrais la saveur chocolat, s'il vous plaît." },
+          { id: 'vanille', label: "À la vanille", phrase: "Je voudrais la saveur vanille, s'il vous plaît." },
+          { id: 'fraise', label: "À la fraise", phrase: "Je voudrais la saveur fraise, s'il vous plaît." }
+        ]
+      },
+      {
+        id: 'sorbet',
+        name: "Sorbet",
+        orderPhrase: "un sorbet aux fruits des champs, s'il vous plaît",
+        emoji: "🍧",
+        desc: "Fruits des champs",
+        enDesc: "Wild berries sorbet",
+        tags: ["GF", "Végan"]
+      }
+    ];
+
+    const PHRASEBOOK = [
+      { context: "Arrivée", fr: "Bonjour ! Une table pour une personne, s'il vous plaît.", en: "Hello! A table for one person, please." },
+      { context: "Commander", fr: "Je voudrais commander...", en: "I would like to order..." },
+      { context: "Politesse", fr: "S'il vous plaît / Merci beaucoup !", en: "Please / Thank you very much!" },
+      { context: "À table", fr: "C'est délicieux !", en: "It's delicious!" },
+      { context: "Demander", fr: "Excusez-moi, un verre d'eau, s'il vous plaît.", en: "Excuse me, a glass of water, please." },
+      { context: "Demander", fr: "Une serviette de table, s'il vous plaît.", en: "A napkin, please." },
+      { context: "Refuser", fr: "Non merci, ça va !", en: "No thank you, I'm good!" },
+      { context: "Payer", fr: "L'addition, s'il vous plaît !", en: "The bill, please!" },
+      { context: "Départ", fr: "Merci beaucoup, au revoir ! Bonne journée !", en: "Thank you very much, goodbye! Have a great day!" }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. GAME STATE
+    // ---------------------------------------------------------
+    const state = {
+      studentName: "",
+      serverName: "Camille",
+      diet: "none",
+      helpMode: true,
+      stage: 0,
+      subStep: 0,
+      stars: 0,
+      drink: null,
+      selectedMeal: null,
+      selectedMealOption: null,
+      selectedDessert: null,
+      selectedFlavour: null,
+      orderedPhrases: [],
+      bitesTaken: 0,
+      tableFavorDone: false
+    };
+
+    // ---------------------------------------------------------
+    // 3. AUTHENTIC FRENCH TTS (GEMINI 2.5 FLASH TTS + SMART NEURAL BROWSER VOICES)
+    // ---------------------------------------------------------
+    const embeddedApiKey = ""; // Canvas injects key here inside Gemini preview; teachers can also save a key in Voice Settings
+    const audioCache = new Map();
+    let currentAudio = null;
+    let activeAudioBtn = null;
+    let activeAudioBtnOriginalHTML = "";
+    let speechRequestCounter = 0;
+    let preferredBrowserVoiceURI = localStorage.getItem('cafe_bicyclette_voice_uri') || 'auto';
+
+    function getActiveApiKey() {
+      const savedKey = localStorage.getItem('cafe_bicyclette_gemini_key') || '';
+      return (embeddedApiKey && embeddedApiKey.trim()) ? embeddedApiKey.trim() : savedKey.trim();
+    }
+
+    function saveTeacherApiKey() {
+      const input = document.getElementById('teacher-api-key-input');
+      const fb = document.getElementById('api-key-feedback');
+      const val = input.value.trim();
+      if (!val) {
+        localStorage.removeItem('cafe_bicyclette_gemini_key');
+        fb.textContent = "Key cleared. Using smooth browser French voice.";
+      } else {
+        localStorage.setItem('cafe_bicyclette_gemini_key', val);
+        fb.textContent = "✅ Gemini AI Voice enabled! Click 'Test French Voice' above to hear it.";
+      }
+      updateVoiceStatusPill();
+    }
+
+    function selectCustomBrowserVoice(uri) {
+      preferredBrowserVoiceURI = uri;
+      localStorage.setItem('cafe_bicyclette_voice_uri', uri);
+    }
+
+    function updateVoiceStatusPill() {
+      const textEl = document.getElementById('voice-status-text');
+      if (!textEl) return;
+      if (getActiveApiKey()) {
+        textEl.textContent = "Voix IA Gemini activée ✨";
+      } else {
+        const best = pickBestFrenchBrowserVoice(false);
+        textEl.textContent = best ? `Voix FR : ${best.name.replace(/Microsoft |Google |Apple /g, '').split('(')[0].trim()}` : "Voix française naturelle";
+      }
+    }
+
+    /**
+     * Ranks available browser voices so we ALWAYS avoid robotic/choppy eSpeak/default voices
+     * and pick smooth neural/online voices (Google français, Microsoft Denise/Henri/Sylvie, Apple Amélie/Thomas).
+     */
+    function pickBestFrenchBrowserVoice(preferMale = false) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      const frVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+      if (frVoices.length === 0) return null;
+
+      if (preferredBrowserVoiceURI !== 'auto') {
+        const manual = frVoices.find(v => v.voiceURI === preferredBrowserVoiceURI);
+        if (manual) return manual;
+      }
+
+      const scoreVoice = (v) => {
+        let score = 0;
+        const name = v.name.toLowerCase();
+        const lang = v.lang.toLowerCase();
+
+        // Heavily penalize robotic/choppy legacy engines
+        if (name.includes('espeak') || name.includes('compact') || name.includes('festival')) score -= 100;
+
+        // Heavily reward high-quality neural / natural voices
+        if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 50;
+        if (name.includes('google')) score += 45; // Chrome's "Google français" is smooth & natural
+        if (name.includes('denise') || name.includes('henri') || name.includes('sylvie') || name.includes('jean') || name.includes('antoine')) score += 45; // Microsoft Edge Neural voices
+        if (name.includes('amélie') || name.includes('amelie') || name.includes('thomas') || name.includes('audrey') || name.includes('aurélie') || name.includes('aurelie')) score += 40; // Apple macOS/iPad voices
+        if (!v.localService) score += 20; // Cloud-backed browser voices are usually much smoother
+
+        // Prefer Canadian French or standard France French
+        if (lang === 'fr-ca') score += 15;
+        else if (lang === 'fr-fr') score += 12;
+
+        // Match server gender if possible
+        const isMaleVoice = name.includes('henri') || name.includes('thomas') || name.includes('jean') || name.includes('antoine') || name.includes('paul') || name.includes('nicolas');
+        const isFemaleVoice = name.includes('denise') || name.includes('sylvie') || name.includes('amélie') || name.includes('amelie') || name.includes('audrey') || name.includes('julie') || name.includes('celine') || name.includes('céline');
+
+        if (preferMale && isMaleVoice) score += 15;
+        if (!preferMale && isFemaleVoice) score += 15;
+
+        return score;
+      };
+
+      frVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      return frVoices[0];
+    }
+
+    function populateBrowserVoiceDropdown() {
+      const select = document.getElementById('browser-voice-select');
+      if (!select || !('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+      const currentVal = preferredBrowserVoiceURI;
+      select.innerHTML = `<option value="auto">✨ Auto-select best smooth French voice</option>` +
+        voices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+      select.value = currentVal;
+      updateVoiceStatusPill();
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function pcmToWav(pcm16Data, sampleRate = 24000) {
+      const numChannels = 1;
+      const bitsPerSample = 16;
+      const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+      const blockAlign = (numChannels * bitsPerSample) / 8;
+      const dataSize = pcm16Data.byteLength;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      const writeString = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      writeString(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      const pcmBytes = new Uint8Array(pcm16Data.buffer);
+      new Uint8Array(buffer, 44).set(pcmBytes);
+
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function stopAllAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      resetActiveButtonUI();
+    }
+
+    function resetActiveButtonUI() {
+      if (activeAudioBtn && document.body.contains(activeAudioBtn)) {
+        activeAudioBtn.innerHTML = activeAudioBtnOriginalHTML;
+        activeAudioBtn.classList.remove('audio-playing', 'opacity-80');
+        activeAudioBtn.disabled = false;
+      }
+      activeAudioBtn = null;
+      activeAudioBtnOriginalHTML = "";
+    }
+
+    function setButtonState(btn, mode) {
+      if (!btn || !document.body.contains(btn)) return;
+      if (activeAudioBtn && activeAudioBtn !== btn) {
+        resetActiveButtonUI();
+      }
+      if (activeAudioBtn !== btn) {
+        activeAudioBtn = btn;
+        activeAudioBtnOriginalHTML = btn.innerHTML;
+      }
+      if (mode === 'loading') {
+        btn.disabled = true;
+        btn.classList.add('opacity-80');
+        const hasLabel = btn.textContent.trim().length > 3;
+        btn.innerHTML = hasLabel
+          ? `<span class="inline-block animate-spin">⏳</span> <span>Audio...</span>`
+          : `<span class="inline-block animate-spin">⏳</span>`;
+      } else if (mode === 'playing') {
+        btn.disabled = false;
+        btn.classList.remove('opacity-80');
+        btn.classList.add('audio-playing');
+        const hasLabel = activeAudioBtnOriginalHTML.replace(/<[^>]*>/g, '').trim().length > 3;
+        btn.innerHTML = hasLabel
+          ? `<span>🔊</span> <span>En cours...</span>`
+          : `<span>🔊</span>`;
+      } else {
+        resetActiveButtonUI();
+      }
+    }
+
+    async function fetchGeminiFrenchAudio(text, voiceName = 'Aoede', isServer = false, activeKey = '') {
+      const cacheKey = `${voiceName}::${isServer ? 'srv' : 'std'}::${text}`;
+      if (audioCache.has(cacheKey)) {
+        return audioCache.get(cacheKey);
+      }
+
+      const styleDirection = isServer
+        ? "Parle en français naturel, chaleureux, souriant et authentique comme un serveur ou une serveuse accueillant(e) dans un café francophone au Canada, à un rythme clair et fluide pour des élèves :"
+        : "Prononce cette phrase ou ce plat en français authentique, clair, naturel et fluide pour des élèves de français langue seconde :";
+
+      const payload = {
+        contents: [{
+          parts: [{ text: `${styleDirection}\n« ${text} »` }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: voiceName }
+            }
+          }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${activeKey}`;
+
+      const delays = [800, 1600];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.[0];
+          const audioData = part?.inlineData?.data;
+          const mimeType = part?.inlineData?.mimeType;
+
+          if (audioData && mimeType && mimeType.startsWith("audio/")) {
+            const rateMatch = mimeType.match(/rate=(\d+)/);
+            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            const pcmBuffer = base64ToArrayBuffer(audioData);
+            const pcm16 = new Int16Array(pcmBuffer);
+            const wavBlob = pcmToWav(pcm16, sampleRate);
+            const audioUrl = URL.createObjectURL(wavBlob);
+            audioCache.set(cacheKey, audioUrl);
+            return audioUrl;
+          }
+          throw new Error("Missing inline audio data");
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    /**
+     * Smooth Browser SpeechSynthesis using the highest-ranked neural French voice on the device
+     */
+    function speakWithSmoothBrowserVoice(text, btnEl, isServer = false) {
+      if (!('speechSynthesis' in window)) {
+        resetActiveButtonUI();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const preferMale = isServer && state.serverName === 'Marc';
+      const bestVoice = pickBestFrenchBrowserVoice(preferMale);
+
+      if (bestVoice) {
+        utterance.voice = bestVoice;
+        utterance.lang = bestVoice.lang;
+      } else {
+        utterance.lang = 'fr-CA';
+      }
+
+      // Natural cadence & warm pitch
+      utterance.rate = 0.96;
+      utterance.pitch = preferMale ? 0.95 : 1.03;
+
+      utterance.onstart = () => setButtonState(btnEl, 'playing');
+      utterance.onend = () => resetActiveButtonUI();
+      utterance.onerror = () => resetActiveButtonUI();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * Main entry point for speaking French text naturally.
+     */
+    async function speakFrench(text, btnEl = null, isServer = false) {
+      if (!text || !text.trim()) return;
+      const cleanText = text.replace(/[«»]/g, '').trim();
+      const requestId = ++speechRequestCounter;
+
+      stopAllAudio();
+
+      const activeKey = getActiveApiKey();
+      // If no API key is configured on an externally hosted site, immediately use the smoothest neural browser voice without any network delay!
+      if (!activeKey) {
+        speakWithSmoothBrowserVoice(cleanText, btnEl, isServer);
+        return;
+      }
+
+      if (btnEl) setButtonState(btnEl, 'loading');
+      const voiceName = (isServer && state.serverName === 'Marc') ? 'Charon' : 'Aoede';
+
+      try {
+        const audioUrl = await fetchGeminiFrenchAudio(cleanText, voiceName, isServer, activeKey);
+        if (requestId !== speechRequestCounter) return;
+
+        const audio = new Audio(audioUrl);
+        currentAudio = audio;
+
+        audio.onplay = () => {
+          if (requestId === speechRequestCounter && btnEl) {
+            setButtonState(btnEl, 'playing');
+          }
+        };
+        audio.onended = () => {
+          if (requestId === speechRequestCounter) {
+            currentAudio = null;
+            resetActiveButtonUI();
+          }
+        };
+        audio.onerror = () => {
+          if (requestId === speechRequestCounter) {
+            speakWithSmoothBrowserVoice(cleanText, btnEl, isServer);
+          }
+        };
+
+        await audio.play();
+      } catch (err) {
+        if (requestId === speechRequestCounter) {
+          speakWithSmoothBrowserVoice(cleanText, btnEl, isServer);
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        populateBrowserVoiceDropdown();
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 4. INITIALIZATION & UI HELPERS
+    // ---------------------------------------------------------
+    function init() {
+      renderMenuModal();
+      renderPhrasebookModal();
+      updateHelpVisibility();
+      populateBrowserVoiceDropdown();
+      const savedKey = localStorage.getItem('cafe_bicyclette_gemini_key');
+      if (savedKey) {
+        const keyInput = document.getElementById('teacher-api-key-input');
+        if (keyInput) keyInput.value = savedKey;
+      }
+      updateVoiceStatusPill();
+    }
+
+    function toggleHelpMode() {
+      state.helpMode = !state.helpMode;
+      const label = document.getElementById('help-label');
+      const btn = document.getElementById('toggle-help-btn');
+      if (state.helpMode) {
+        label.textContent = "Aide EN: ON";
+        btn.classList.remove('bg-mocha');
+        btn.classList.add('bg-sage');
+      } else {
+        label.textContent = "Aide EN: OFF";
+        btn.classList.remove('bg-sage');
+        btn.classList.add('bg-mocha');
+      }
+      updateHelpVisibility();
+    }
+
+    function updateHelpVisibility() {
+      document.querySelectorAll('.help-en').forEach(el => {
+        el.style.display = state.helpMode ? '' : 'none';
+      });
+    }
+
+    function openModal(id) {
+      if (id === 'voice-modal') populateBrowserVoiceDropdown();
+      document.getElementById(id).classList.remove('hidden');
+      updateHelpVisibility();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function addStars(points) {
+      state.stars += points;
+      document.getElementById('hud-stars').textContent = state.stars;
+    }
+
+    function recordPhrase(phrase) {
+      if (!state.orderedPhrases.includes(phrase)) {
+        state.orderedPhrases.push(phrase);
+      }
+    }
+
+    function renderDietaryBadges(tags) {
+      if (!tags || tags.length === 0) return '';
+      return tags.map(tag => {
+        let color = "bg-parchment text-espresso border-[#CBB898]";
+        if (tag.includes("GF")) color = "bg-amber-100 text-amber-900 border-amber-300";
+        if (tag.includes("Halal")) color = "bg-emerald-100 text-emerald-900 border-emerald-300";
+        if (tag.includes("Végétarien") || tag.includes("Végétarienne")) color = "bg-lime-100 text-lime-900 border-lime-300";
+        if (tag.includes("Vegan") || tag.includes("Végan")) color = "bg-teal-100 text-teal-900 border-teal-300";
+        return `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold border ${color}">${tag}</span>`;
+      }).join(' ');
+    }
+
+    function renderMenuModal() {
+      const mealsContainer = document.getElementById('menu-modal-meals');
+      mealsContainer.innerHTML = MEALS.map(m => `
+        <div class="bg-white rounded-2xl p-3.5 border border-[#DFD0B8] shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${m.emoji}</span>
+                <h5 class="font-display font-bold text-base text-espresso">${m.name}</h5>
+              </div>
+              <button onclick="speakFrench('${m.name.replace(/'/g, "\\'")}', this)"
+                class="shrink-0 px-2.5 py-1 rounded-full bg-parchment hover:bg-gold/30 text-espresso text-xs font-bold border border-[#D5C3A6] transition" title="Écouter la prononciation">
+                🔊 Écouter
+              </button>
+            </div>
+            <p class="text-sm text-mocha mt-1">${m.desc}</p>
+            <p class="help-en text-xs text-bistroBlue italic mt-0.5">${m.enDesc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${renderDietaryBadges(m.tags)}
+          </div>
+        </div>
+      `).join('');
+
+      const dessertsContainer = document.getElementById('menu-modal-desserts');
+      dessertsContainer.innerHTML = DESSERTS.map(d => `
+        <div class="bg-white rounded-2xl p-3.5 border border-[#DFD0B8] shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-2xl">${d.emoji}</span>
+              <button onclick="speakFrench('${d.name.replace(/'/g, "\\'")}', this)"
+                class="px-2 py-0.5 rounded-full bg-parchment hover:bg-gold/30 text-espresso text-xs font-bold border border-[#D5C3A6]">
+                🔊
+              </button>
+            </div>
+            <h5 class="font-display font-bold text-base text-espresso mt-1">${d.name} <span class="text-terracotta text-xs font-sans font-bold">+4,50 $</span></h5>
+            <p class="text-xs text-mocha mt-1">${d.desc}</p>
+            <p class="help-en text-[11px] text-bistroBlue italic mt-0.5">${d.enDesc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${renderDietaryBadges(d.tags)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPhrasebookModal() {
+      const list = document.getElementById('phrasebook-list');
+      list.innerHTML = PHRASEBOOK.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-parchment/60 border border-[#E2D4BE]">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-burgundy border border-[#D5C3A6]">${p.context}</span>
+            <div class="font-bold text-espresso text-base mt-1">${p.fr}</div>
+            <div class="help-en text-xs text-bistroBlue">${p.en}</div>
+          </div>
+          <button onclick="speakFrench('${p.fr.replace(/'/g, "\\'")}', this)"
+            class="btn-bistro shrink-0 w-10 h-10 rounded-full bg-burgundy text-cream flex items-center justify-center shadow" title="Écouter">
+            🔊
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. STAGE 0 SETUP HANDLERS
+    // ---------------------------------------------------------
+    function selectServer(name) {
+      state.serverName = name;
+      document.querySelectorAll('.server-select-btn').forEach(btn => {
+        btn.classList.remove('border-burgundy', 'bg-burgundy/10');
+        btn.classList.add('border-[#D5C3A6]', 'bg-white');
+      });
+      const active = document.getElementById(`btn-server-${name}`);
+      active.classList.remove('border-[#D5C3A6]', 'bg-white');
+      active.classList.add('border-burgundy', 'bg-burgundy/10');
+    }
+
+    function selectDiet(diet) {
+      state.diet = diet;
+      document.querySelectorAll('.diet-btn').forEach(btn => {
+        btn.classList.remove('border-burgundy', 'bg-burgundy/10');
+        btn.classList.add('border-[#D5C3A6]', 'bg-white');
+      });
+      const active = document.getElementById(`diet-${diet}`);
+      active.classList.remove('border-[#D5C3A6]', 'bg-white');
+      active.classList.add('border-burgundy', 'bg-burgundy/10');
+    }
+
+    function startSimulation() {
+      const input = document.getElementById('student-name-input').value.trim();
+      if (!input) {
+        document.getElementById('setup-error').classList.remove('hidden');
+        document.getElementById('student-name-input').focus();
+        return;
+      }
+      state.studentName = input;
+      document.getElementById('setup-error').classList.add('hidden');
+      document.getElementById('stage-0').classList.add('hidden');
+      document.getElementById('simulation-container').classList.remove('hidden');
+      document.getElementById('progress-container').classList.remove('hidden');
+      document.getElementById('hud-student-badge').textContent = `👤 ${state.studentName}`;
+
+      const dietMap = {
+        halal: "Ta mission : Commande un repas certifié Halal.",
+        vegetarian: "Ta mission : Commande un repas Végétarien (sans viande).",
+        vegan: "Ta mission : Commande un repas Végan (ou option végane disponible).",
+        gf: "Ta mission : Commande un repas Sans gluten (GF)."
+      };
+      if (state.diet !== 'none' && dietMap[state.diet]) {
+        document.getElementById('diet-banner').classList.remove('hidden');
+        document.getElementById('diet-banner-text').textContent = dietMap[state.diet];
+      }
+
+      goToStage(1);
+    }
+
+    // ---------------------------------------------------------
+    // 6. SERVER DIALOGUE HEADER COMPONENT
+    // ---------------------------------------------------------
+    function serverBubbleHTML(frenchText, englishHint) {
+      const avatar = state.serverName === 'Camille' ? '👩‍🍳' : '👨‍🍳';
+      const escaped = frenchText.replace(/'/g, "\\'");
+      return `
+        <div class="flex items-start gap-3 sm:gap-4 bg-parchment/80 p-4 rounded-2xl border-2 border-[#D5C3A6]">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-burgundy text-cream flex flex-col items-center justify-center shrink-0 border-2 border-gold shadow">
+            <span class="text-2xl sm:text-3xl">${avatar}</span>
+            <span class="text-[10px] font-bold tracking-wide">${state.serverName}</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-burgundy">${state.serverName} dit :</span>
+              <button id="server-speak-btn" onclick="speakFrench('${escaped}', this, true)"
+                class="btn-bistro px-3 py-1 rounded-full bg-espresso text-cream text-xs font-bold flex items-center gap-1 shadow-sm">
+                <span>🔊</span> <span>Écouter</span>
+              </button>
+            </div>
+            <p class="font-display text-lg sm:text-xl font-bold text-espresso mt-1 leading-snug">« ${frenchText} »</p>
+            <p class="help-en text-xs sm:text-sm text-bistroBlue mt-1.5 italic">English: "${englishHint}"</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateProgress(stepNum, title, percent) {
+      document.getElementById('step-title').textContent = `Étape ${stepNum} / 5 : ${title}`;
+      document.getElementById('step-progress-bar').style.width = `${percent}%`;
+    }
+
+    // ---------------------------------------------------------
+    // 7. STAGE CONTROLLER
+    // ---------------------------------------------------------
+    function goToStage(stageNum, subStep = 0) {
+      state.stage = stageNum;
+      state.subStep = subStep;
+      const card = document.getElementById('scene-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      if (stageNum === 1) renderStage1();
+      else if (stageNum === 2) renderStage2();
+      else if (stageNum === 3) renderStage3();
+      else if (stageNum === 4) renderStage4();
+      else if (stageNum === 5) renderStage5();
+
+      updateHelpVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== STAGE 1: ARRIVAL & DRINK ====================
+    function renderStage1() {
+      updateProgress(1, "L’arrivée et le breuvage", 20);
+      const card = document.getElementById('scene-card');
+
+      if (state.subStep === 0) {
+        const greeting = `Bonjour ${state.studentName} ! Bienvenue au Café Bicyclette ! Vous êtes combien ?`;
+        card.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold">🚪 Entrée du restaurant</span>
+              <span class="text-xs text-mocha font-semibold">Objectif : Saluer poliment</span>
+            </div>
+
+            ${serverBubbleHTML(greeting, `Hello ${state.studentName}! Welcome to Café Bicyclette! How many are in your party?`)}
+
+            <div>
+              <h3 class="font-bold text-espresso text-base mb-2.5">Comment réponds-tu ? <span class="help-en font-normal text-sm text-mocha">(How do you respond?)</span></h3>
+              <div class="space-y-2.5" id="s1-options">
+                ${renderDialogueChoice(
+                  "Bonjour ! Une table pour une personne, s'il vous plaît.",
+                  "Hello! A table for one person, please.",
+                  true,
+                  2,
+                  "Excellent ! Tu as dit « Bonjour » et « s'il vous plaît ». C'est très poli ! (+2 ★)",
+                  () => goToStage(1, 1)
+                )}
+                ${renderDialogueChoice(
+                  "Salut. Je veux manger maintenant.",
+                  "Hi. I want to eat now.",
+                  false,
+                  0,
+                  "Oups ! En français, on utilise « Bonjour » et « Je voudrais... s'il vous plaît » pour être poli.",
+                  null
+                )}
+                ${renderDialogueChoice(
+                  "Une table.",
+                  "A table.",
+                  false,
+                  0,
+                  "C'est un peu trop direct ! Essaie d'ajouter « Bonjour » et « s'il vous plaît ».",
+                  null
+                )}
+              </div>
+              <div id="feedback-box" class="mt-4"></div>
+            </div>
+          </div>
+        `;
+        speakFrench(greeting, document.getElementById('server-speak-btn'), true);
+      } else {
+        const drinkPrompt = "Parfait, installe-toi ! Voici des canettes de boissons gazeuses à l'arrivée. Qu'est-ce que tu voudrais boire ?";
+        card.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-bistroBlue/10 text-bistroBlue text-xs font-bold">🥤 À table — Les breuvages</span>
+              <span class="text-xs text-mocha font-semibold">Inclus à l’arrivée</span>
+            </div>
+
+            ${serverBubbleHTML(drinkPrompt, "Perfect, have a seat! Here are canned soft drinks upon arrival. What would you like to drink?")}
+
+            <div>
+              <h3 class="font-bold text-espresso text-base mb-2">1. Choisis ton breuvage :</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+                ${[
+                  { id: 'coca', label: 'Un cola', emoji: '🥤' },
+                  { id: 'ginger', label: 'Un soda au gingembre', emoji: '🥫' },
+                  { id: 'jus', label: 'Un jus de pomme', emoji: '🧃' },
+                  { id: 'eau', label: "De l'eau", emoji: '💧' }
+                ].map(d => `
+                  <button onclick="selectDrink('${d.label.replace(/'/g, "\\'")}')" id="drink-btn-${d.id}"
+                    class="drink-choice p-3 rounded-2xl border-2 ${state.drink === d.label ? 'border-burgundy bg-burgundy/10' : 'border-[#D5C3A6] bg-white'} hover:border-burgundy text-center transition">
+                    <div class="text-2xl mb-1">${d.emoji}</div>
+                    <div class="font-bold text-xs sm:text-sm text-espresso">${d.label}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div id="drink-phrase-step" class="${state.drink ? '' : 'opacity-40 pointer-events-none'} space-y-2.5">
+                <h3 class="font-bold text-espresso text-base">2. Dis ta phrase en français :</h3>
+                <div class="bg-white p-4 rounded-2xl border-2 border-sage/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="font-display font-bold text-lg text-espresso" id="drink-sentence">
+                      « Je voudrais ${state.drink ? state.drink.toLowerCase() : '...'}, s'il vous plaît. Merci beaucoup ! »
+                    </p>
+                    <p class="help-en text-xs text-bistroBlue mt-0.5">
+                      "I would like ${state.drink ? state.drink.toLowerCase() : '...'}, please. Thank you very much!"
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button id="drink-practice-btn" onclick="speakFrench(document.getElementById('drink-sentence').innerText.replace(/[«»]/g, ''), this)"
+                      class="btn-bistro px-3.5 py-2.5 rounded-xl bg-parchment border border-[#D5C3A6] text-espresso font-bold text-sm">
+                      🔊 Pratiquer
+                    </button>
+                    <button onclick="confirmDrink()"
+                      class="btn-bistro px-5 py-2.5 rounded-xl bg-sage text-white font-bold text-sm shadow">
+                      Dire au serveur →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        if (!state.drink) {
+          speakFrench(drinkPrompt, document.getElementById('server-speak-btn'), true);
+        }
+      }
+    }
+
+    function selectDrink(label) {
+      state.drink = label;
+      renderStage1();
+      updateHelpVisibility();
+      speakFrench(`Je voudrais ${label.toLowerCase()}, s'il vous plaît. Merci beaucoup !`, document.getElementById('drink-practice-btn'));
+    }
+
+    function confirmDrink() {
+      if (!state.drink) return;
+      recordPhrase(`Je voudrais ${state.drink.toLowerCase()}, s'il vous plaît.`);
+      addStars(1);
+      goToStage(2, 0);
+    }
+
+    // ==================== STAGE 2: ORDERING MAIN MEAL ($16) ====================
+    function renderStage2() {
+      updateProgress(2, "Commander le repas (16 $)", 40);
+      const card = document.getElementById('scene-card');
+      const prompt = "Maintenant, pour le repas à 16 $, qu'est-ce que tu voudrais commander ?";
+
+      const selected = state.selectedMeal;
+
+      card.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold">🍽️ Choix de repas • 16 $ / élève</span>
+            <span class="text-xs text-mocha font-semibold">Clique sur un plat pour le choisir</span>
+          </div>
+
+          ${serverBubbleHTML(prompt, "Now, for the $16 meal, what would you like to order?")}
+
+          <!-- Interactive Meal Grid -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${MEALS.map(m => {
+              const isSelected = selected && selected.id === m.id;
+              return `
+                <div onclick="chooseMeal('${m.id}')"
+                  class="cursor-pointer rounded-2xl p-3.5 border-2 transition ${isSelected ? 'border-burgundy bg-burgundy/10 shadow-md' : 'border-[#DFD0B8] bg-white hover:border-gold'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-2xl">${m.emoji}</span>
+                      <div>
+                        <h4 class="font-display font-bold text-base text-espresso">${m.name}</h4>
+                        <p class="text-xs text-mocha">${m.desc}</p>
+                        <p class="help-en text-[11px] text-bistroBlue italic">${m.enDesc}</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); speakFrench('${m.name.replace(/'/g, "\\'")}', this)"
+                      class="shrink-0 w-8 h-8 rounded-full bg-parchment hover:bg-gold/40 flex items-center justify-center text-xs border border-[#D5C3A6]" title="Écouter">
+                      🔊
+                    </button>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between">
+                    <div class="flex flex-wrap gap-1">${renderDietaryBadges(m.tags)}</div>
+                    <span class="text-xs font-bold ${isSelected ? 'text-burgundy' : 'text-mocha/70'}">
+                      ${isSelected ? '✓ Sélectionné' : 'Choisir'}
+                    </span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${selected ? renderMealOrderPanel(selected) : ''}
+        </div>
+      `;
+
+      if (state.subStep === 0) {
+        speakFrench(prompt, document.getElementById('server-speak-btn'), true);
+      }
+    }
+
+    function chooseMeal(mealId) {
+      const meal = MEALS.find(m => m.id === mealId);
+      state.selectedMeal = meal;
+      state.selectedMealOption = meal.options ? meal.options[0] : null;
+      goToStage(2, 1);
+      speakFrench(meal.name, document.getElementById('meal-order-speak-btn'));
+    }
+
+    function chooseMealOption(optId) {
+      if (!state.selectedMeal || !state.selectedMeal.options) return;
+      state.selectedMealOption = state.selectedMeal.options.find(o => o.id === optId);
+      goToStage(2, 1);
+    }
+
+    function checkDietaryMatch(meal, option) {
+      if (state.diet === 'none') return { ok: true, msg: "" };
+      if (state.diet === 'halal') {
+        const ok = meal.tags.includes("Halal");
+        return {
+          ok,
+          msg: ok ? "Super ! Ce plat est certifié Halal." : "Attention à ta mission Halal ! Regarde les plats avec l'étiquette verte « Halal » (Wrap au poulet, P'tite César, ou P'tit Poulet)."
+        };
+      }
+      if (state.diet === 'vegetarian') {
+        const ok = meal.tags.includes("Végétarien") || (meal.id === 'croque' && option && option.id === 'tomates');
+        return {
+          ok,
+          msg: ok ? "Parfait ! C'est un choix végétarien." : "Attention à ta mission Végétarien ! Ce plat contient de la viande. Choisis les Rigatonis, les Penne, les P'tits Samosas, ou le P'tit Croque aux tomates."
+        };
+      }
+      if (state.diet === 'vegan') {
+        const ok = meal.tags.includes("Vegan disponible") && option && option.id === 'vegan';
+        return {
+          ok,
+          msg: ok ? "Bravo ! Tu as bien choisi la version végane." : "Attention à ta mission Végane ! Choisis les Rigatonis Crémeux ou les Penne à la Tomate et sélectionne « Version végane »."
+        };
+      }
+      if (state.diet === 'gf') {
+        const ok = meal.tags.includes("GF");
+        return {
+          ok,
+          msg: ok ? "Excellent ! Ce plat est Sans gluten (GF)." : "Attention à ta mission Sans gluten (GF) ! Choisis La P'tite Poutine ou La P'tite César."
+        };
+      }
+      return { ok: true, msg: "" };
+    }
+
+    function renderMealOrderPanel(meal) {
+      const optPhrase = state.selectedMealOption ? ` ${state.selectedMealOption.phrase}` : "";
+      const fullSentence = `Bonjour, je voudrais ${meal.articleName}${optPhrase}, s'il vous plaît.`;
+      const dietCheck = checkDietaryMatch(meal, state.selectedMealOption);
+
+      return `
+        <div class="bg-parchment p-4 sm:p-5 rounded-2xl border-2 border-burgundy space-y-4 animate-pop">
+          ${meal.options ? `
+            <div>
+              <label class="block text-sm font-bold text-espresso mb-1.5">
+                Précise ton choix pour <span class="text-burgundy">${meal.name}</span> :
+              </label>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${meal.options.map(opt => `
+                  <button type="button" onclick="chooseMealOption('${opt.id}')"
+                    class="p-2.5 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition ${state.selectedMealOption && state.selectedMealOption.id === opt.id ? 'border-burgundy bg-white text-burgundy shadow-sm' : 'border-[#D5C3A6] bg-white/60 text-espresso'}">
+                    ${state.selectedMealOption && state.selectedMealOption.id === opt.id ? '🔘' : '⚪'} ${opt.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.diet !== 'none' ? `
+            <div class="p-3 rounded-xl text-xs sm:text-sm font-semibold ${dietCheck.ok ? 'bg-sage/15 text-sage border border-sage/40' : 'bg-amber-100 text-amber-900 border border-amber-400'}">
+              ${dietCheck.ok ? '✅' : '⚠️'} ${dietCheck.msg}
+            </div>
+          ` : ''}
+
+          <div class="bg-white p-4 rounded-xl border border-[#D5C3A6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Ta commande en français :</span>
+              <p class="font-display font-bold text-lg text-espresso mt-0.5">« ${fullSentence} »</p>
+              <p class="help-en text-xs text-bistroBlue mt-0.5">"Hello, I would like ${meal.name}${optPhrase ? ' (' + state.selectedMealOption.phrase + ')' : ''}, please."</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="meal-order-speak-btn" type="button" onclick="speakFrench('${fullSentence.replace(/'/g, "\\'")}', this)"
+                class="btn-bistro px-3.5 py-2.5 rounded-xl bg-parchment border border-[#D5C3A6] text-espresso font-bold text-sm">
+                🔊 Écouter
+              </button>
+              <button type="button" onclick="confirmMealOrder('${fullSentence.replace(/'/g, "\\'")}', ${dietCheck.ok})"
+                class="btn-bistro px-5 py-2.5 rounded-xl bg-burgundy text-cream font-bold text-sm shadow">
+                Commander ce repas →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmMealOrder(sentence, dietOk) {
+      recordPhrase(sentence);
+      addStars(dietOk ? 2 : 1);
+      goToStage(3, 0);
+    }
+
+    // ==================== STAGE 3: DESSERT (+ $4.50) ====================
+    function renderStage3() {
+      updateProgress(3, "Le dessert (+ 4,50 $)", 60);
+      const card = document.getElementById('scene-card');
+
+      if (state.subStep === 1 && state.selectedDessert && state.selectedDessert.id === 'glace') {
+        const flavourQuestion = "Avec plaisir ! Quelle saveur voudrais-tu pour la crème glacée ? Chocolat, vanille ou fraise ?";
+        card.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold">🍨 Crème glacée — Précision obligatoire</span>
+              <span class="text-xs text-mocha font-semibold">« svp spécifiez »</span>
+            </div>
+
+            ${serverBubbleHTML(flavourQuestion, "With pleasure! Which flavour would you like for the ice cream? Chocolate, vanilla, or strawberry?")}
+
+            <div class="grid sm:grid-cols-3 gap-3">
+              ${state.selectedDessert.flavours.map(f => `
+                <button onclick="selectIceCreamFlavour('${f.id}')"
+                  class="btn-bistro p-4 rounded-2xl border-2 border-[#D5C3A6] hover:border-burgundy bg-white text-center space-y-1.5">
+                  <div class="text-3xl">${f.id === 'chocolat' ? '🍫' : f.id === 'vanille' ? '🌼' : '🍓'}</div>
+                  <div class="font-display font-bold text-base text-espresso">${f.label}</div>
+                  <div class="text-xs text-burgundy font-semibold">« ${f.phrase} »</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        speakFrench(flavourQuestion, document.getElementById('server-speak-btn'), true);
+        return;
+      }
+
+      const dessertQuestion = "Très bon choix ! Est-ce que tu voudrais un dessert pour 4,50 $ de plus ?";
+
+      card.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold">🥐 Ajout de dessert • + 4,50 $</span>
+            <span class="text-xs text-mocha font-semibold">Optionnel</span>
+          </div>
+
+          ${serverBubbleHTML(dessertQuestion, "Very good choice! Would you like a dessert for $4.50 more?")}
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            ${DESSERTS.map(d => `
+              <div onclick="chooseDessert('${d.id}')"
+                class="btn-bistro cursor-pointer rounded-2xl p-4 border-2 border-[#DFD0B8] hover:border-terracotta bg-white flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-3xl">${d.emoji}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold">+ 4,50 $</span>
+                  </div>
+                  <h4 class="font-display font-bold text-lg text-espresso mt-2">${d.name}</h4>
+                  <p class="text-xs text-mocha mt-0.5">${d.desc}</p>
+                  <p class="help-en text-[11px] text-bistroBlue italic mt-0.5">${d.enDesc}</p>
+                </div>
+                <div class="pt-2 space-y-1.5">
+                  <div>${renderDietaryBadges(d.tags)}</div>
+                  <div class="text-xs font-bold text-burgundy">« Je voudrais ${d.orderPhrase}. »</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="pt-2 border-t border-[#E2D4BE] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-sm text-mocha">Tu n'as plus faim ? Refuse poliment en français :</p>
+            <button onclick="declineDessert()"
+              class="btn-bistro w-full sm:w-auto px-5 py-3 rounded-2xl bg-parchment hover:bg-[#E7D8BE] border-2 border-[#CBB898] text-espresso font-bold text-sm">
+              « Non merci, ça va ! » <span class="help-en font-normal text-xs text-bistroBlue">(No thank you, I'm good!)</span>
+            </button>
+          </div>
+        </div>
+      `;
+      speakFrench(dessertQuestion, document.getElementById('server-speak-btn'), true);
+    }
+
+    function chooseDessert(dessertId) {
+      const dessert = DESSERTS.find(d => d.id === dessertId);
+      state.selectedDessert = dessert;
+      if (dessert.id === 'glace') {
+        goToStage(3, 1);
+      } else {
+        recordPhrase(`Je voudrais ${dessert.orderPhrase}.`);
+        addStars(1);
+        goToStage(4, 0);
+      }
+    }
+
+    function selectIceCreamFlavour(flavourId) {
+      const flav = state.selectedDessert.flavours.find(f => f.id === flavourId);
+      state.selectedFlavour = flav;
+      recordPhrase(`Je voudrais une crème glacée ${flav.label.toLowerCase()}, s'il vous plaît.`);
+      addStars(2);
+      goToStage(4, 0);
+    }
+
+    function declineDessert() {
+      state.selectedDessert = null;
+      state.selectedFlavour = null;
+      recordPhrase("Non merci, ça va !");
+      addStars(1);
+      goToStage(4, 0);
+    }
+
+    // ==================== STAGE 4: EATING & TABLE MANNERS ====================
+    function renderStage4() {
+      updateProgress(4, "Bon appétit ! À table", 80);
+      const card = document.getElementById('scene-card');
+      const bonAppetit = `Voici ton repas ! Bon appétit, ${state.studentName} !`;
+
+      const meal = state.selectedMeal;
+      const dessert = state.selectedDessert;
+
+      card.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-sage/15 text-sage text-xs font-bold">🍴 Le repas est servi !</span>
+            <span class="text-xs text-mocha font-semibold">Mange et pratique tes expressions</span>
+          </div>
+
+          ${serverBubbleHTML(bonAppetit, `Here is your meal! Enjoy your meal, ${state.studentName}!`)}
+
+          <div class="bg-[#F6EFE2] rounded-3xl p-5 border-2 border-[#D5C3A6] text-center space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-6">
+              <div class="relative bg-white w-44 h-44 rounded-full border-4 border-[#DFD0B8] shadow-inner flex flex-col items-center justify-center p-3">
+                <div class="flex gap-2 text-mocha/40 text-xs mb-1">
+                  <span class="steam-1">♨️</span>
+                  <span class="steam-2">♨️</span>
+                </div>
+                <div class="text-5xl transition-transform duration-300 ${state.bitesTaken >= 3 ? 'scale-75 opacity-40' : 'scale-100'}">${meal.emoji}</div>
+                <div class="font-display font-bold text-xs text-espresso mt-1 leading-tight">${meal.name}</div>
+                <div class="text-[10px] text-sage font-bold mt-0.5">
+                  ${state.bitesTaken === 0 ? 'Assiette pleine' : state.bitesTaken < 3 ? 'En train de manger...' : 'Assiette vide ! 😋'}
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="bg-white px-4 py-2.5 rounded-2xl border border-[#DFD0B8] flex items-center gap-2.5 shadow-sm">
+                  <span class="text-2xl">🥤</span>
+                  <div class="text-left">
+                    <div class="text-[10px] uppercase font-bold text-mocha">Breuvage</div>
+                    <div class="text-xs font-bold text-espresso">${state.drink}</div>
+                  </div>
+                </div>
+                ${dessert ? `
+                  <div class="bg-white px-4 py-2.5 rounded-2xl border border-[#DFD0B8] flex items-center gap-2.5 shadow-sm">
+                    <span class="text-2xl">${dessert.emoji}</span>
+                    <div class="text-left">
+                      <div class="text-[10px] uppercase font-bold text-terracotta">Dessert</div>
+                      <div class="text-xs font-bold text-espresso">${dessert.name}${state.selectedFlavour ? ' (' + state.selectedFlavour.id + ')' : ''}</div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button onclick="takeBite('Merci beaucoup !', this)"
+                class="btn-bistro px-4 py-2.5 rounded-xl bg-white border-2 border-sage text-espresso font-bold text-xs sm:text-sm">
+                🙏 Dire « Merci beaucoup ! »
+              </button>
+              <button onclick="takeBite('Miam ! C’est délicieux !', this)"
+                class="btn-bistro px-4 py-2.5 rounded-xl bg-terracotta text-white font-bold text-xs sm:text-sm shadow">
+                😋 Manger une bouchée (« C’est délicieux ! »)
+              </button>
+            </div>
+            <div id="eat-reaction" class="text-sm font-bold text-burgundy min-h-[20px]"></div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border-2 border-[#D5C3A6] space-y-2.5">
+            <h4 class="font-bold text-sm text-espresso">
+              🙋‍♂️ Petit défi à table : <span class="font-normal text-mocha">Tu as besoin d'une serviette de table (napkin) ou d'un verre d'eau. Que dis-tu ?</span>
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <button onclick="completeTableFavor('Une serviette, s’il vous plaît.', this)"
+                class="btn-bistro p-3 rounded-xl border-2 ${state.tableFavorDone ? 'border-sage bg-sage/10' : 'border-[#D5C3A6] bg-parchment/40 hover:border-burgundy'} text-left text-xs sm:text-sm font-bold text-espresso">
+                🧻 « Une serviette, s'il vous plaît. »
+                <span class="help-en block font-normal text-xs text-bistroBlue">A napkin, please.</span>
+              </button>
+              <button onclick="completeTableFavor('Un verre d’eau, s’il vous plaît.', this)"
+                class="btn-bistro p-3 rounded-xl border-2 ${state.tableFavorDone ? 'border-sage bg-sage/10' : 'border-[#D5C3A6] bg-parchment/40 hover:border-burgundy'} text-left text-xs sm:text-sm font-bold text-espresso">
+                💧 « Un verre d'eau, s'il vous plaît. »
+                <span class="help-en block font-normal text-xs text-bistroBlue">A glass of water, please.</span>
+              </button>
+            </div>
+            <div id="favor-feedback" class="text-xs font-bold text-sage"></div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="goToStage(5, 0)"
+              class="btn-bistro px-6 py-3.5 rounded-2xl bg-espresso hover:bg-burgundy text-cream font-bold text-sm sm:text-base shadow-lg">
+              J'ai fini de manger → Demander l’addition 🧾
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (state.bitesTaken === 0 && !state.tableFavorDone) {
+        speakFrench(bonAppetit, document.getElementById('server-speak-btn'), true);
+      }
+    }
+
+    function takeBite(phrase, btnEl = null) {
+      state.bitesTaken += 1;
+      recordPhrase(phrase);
+      if (state.bitesTaken === 1) addStars(1);
+      renderStage4();
+      updateHelpVisibility();
+      speakFrench(phrase, btnEl);
+      const box = document.getElementById('eat-reaction');
+      if (box) box.textContent = `🗣️ Tu dis : « ${phrase} »`;
+    }
+
+    function completeTableFavor(phrase, btnEl = null) {
+      recordPhrase(phrase);
+      if (!state.tableFavorDone) {
+        state.tableFavorDone = true;
+        addStars(1);
+      }
+      renderStage4();
+      updateHelpVisibility();
+      speakFrench(phrase, btnEl);
+      const fb = document.getElementById('favor-feedback');
+      if (fb) fb.textContent = `✅ ${state.serverName} : « Bien sûr, voilà ! » (+1 ★)`;
+    }
+
+    // ==================== STAGE 5: BILL & COMPLETION DIPLOMA ====================
+    function renderStage5() {
+      updateProgress(5, "L’addition et le départ", 100);
+      const card = document.getElementById('scene-card');
+      const total = state.selectedDessert ? 20.50 : 16.00;
+      const totalFrenchWords = state.selectedDessert ? "Vingt dollars cinquante (20,50 $)" : "Seize dollars (16,00 $)";
+
+      if (state.subStep === 0) {
+        const askBill = "Tu as terminé ton repas. Comment demandes-tu la facture au serveur ?";
+        card.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-espresso text-cream text-xs font-bold">🧾 L’addition et le départ</span>
+              <span class="text-xs text-mocha font-semibold">Dernière étape !</span>
+            </div>
+
+            <div class="bg-parchment p-4 rounded-2xl border border-[#D5C3A6]">
+              <p class="font-bold text-espresso text-base">${askBill}</p>
+              <p class="help-en text-xs text-bistroBlue mt-0.5">You finished your meal. How do you ask the server for the bill?</p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${renderDialogueChoice(
+                "Excusez-moi, l'addition, s'il vous plaît !",
+                "Excuse me, the bill, please!",
+                true,
+                2,
+                "Bravo ! « L'addition, s'il vous plaît » est l'expression exacte au restaurant ! (+2 ★)",
+                () => goToStage(5, 1)
+              )}
+              ${renderDialogueChoice(
+                "Combien d'argent ?",
+                "How much money?",
+                false,
+                0,
+                "Presque, mais au restaurant on demande « l'addition, s'il vous plaît ».",
+                null
+              )}
+            </div>
+            <div id="feedback-box" class="mt-3"></div>
+          </div>
+        `;
+      } else if (state.subStep === 1) {
+        const billMsg = `Voici l'addition ! Ça coûte combien en total ?`;
+        card.innerHTML = `
+          <div class="space-y-5">
+            ${serverBubbleHTML(billMsg, "Here is the bill! How much does it cost in total?")}
+
+            <div class="max-w-sm mx-auto bg-white border-2 border-dashed border-[#B9A587] rounded-2xl p-5 shadow-md font-mono text-xs sm:text-sm space-y-2.5">
+              <div class="text-center border-b border-dashed border-[#B9A587] pb-2">
+                <div class="font-display font-bold text-base text-espresso">CAFÉ BICYCLETTE</div>
+                <div class="text-[11px] text-mocha">Edmonton, AB • Sortie Scolaire</div>
+              </div>
+              <div class="flex justify-between">
+                <span>1x ${state.selectedMeal.name}</span>
+                <span class="font-bold">16,00 $</span>
+              </div>
+              <div class="flex justify-between text-mocha">
+                <span>1x Breuvage (${state.drink})</span>
+                <span>Inclus</span>
+              </div>
+              ${state.selectedDessert ? `
+                <div class="flex justify-between">
+                  <span>1x ${state.selectedDessert.name}${state.selectedFlavour ? ' (' + state.selectedFlavour.id + ')' : ''}</span>
+                  <span class="font-bold">4,50 $</span>
+                </div>
+              ` : ''}
+              <div class="border-t-2 border-espresso pt-2 flex justify-between text-base font-bold text-burgundy">
+                <span>TOTAL</span>
+                <span>${total.toFixed(2).replace('.', ',')} $</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-espresso text-sm mb-2">Lis l'addition et choisis le bon montant en français :</h4>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                ${renderDialogueChoice(
+                  totalFrenchWords,
+                  `Total amount: $${total.toFixed(2)}`,
+                  true,
+                  1,
+                  "Exactement ! Tu sais lire l'addition en français !",
+                  () => goToStage(5, 2)
+                )}
+                ${renderDialogueChoice(
+                  state.selectedDessert ? "Seize dollars (16,00 $)" : "Vingt dollars cinquante (20,50 $)",
+                  "Check the dessert line on the receipt!",
+                  false,
+                  0,
+                  "Regarde bien le total en bas du reçu (16,00 $ pour le repas + 4,50 $ si tu as pris un dessert).",
+                  null
+                )}
+              </div>
+              <div id="feedback-box" class="mt-3"></div>
+            </div>
+          </div>
+        `;
+        speakFrench(billMsg, document.getElementById('server-speak-btn'), true);
+      } else {
+        const goodbye = `Merci beaucoup ${state.studentName} ! Bonne journée et à bientôt au Café Bicyclette !`;
+        recordPhrase("Merci beaucoup, au revoir ! Bonne journée !");
+
+        card.innerHTML = `
+          <div class="space-y-6">
+            <div class="no-print">
+              ${serverBubbleHTML(goodbye, `Thank you very much ${state.studentName}! Have a great day and see you soon at Café Bicyclette!`)}
+            </div>
+
+            <div id="certificate-card" class="bg-gradient-to-br from-[#FFFDF8] via-[#FAF3E3] to-[#F3E5CA] border-4 border-double border-burgundy rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-4 relative overflow-hidden">
+              <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-burgundy text-cream text-xs font-bold uppercase tracking-widest">
+                <span>🚲</span> Certificat de Réussite • FSL
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-espresso">
+                Diplôme du Café Bicyclette
+              </h2>
+              <p class="text-sm text-mocha">Ce certificat confirme que</p>
+
+              <div class="font-display text-3xl sm:text-4xl font-bold text-burgundy underline decoration-gold decoration-2 underline-offset-8 py-1">
+                ${state.studentName}
+              </div>
+
+              <p class="text-sm sm:text-base text-espresso max-w-xl mx-auto">
+                a complété avec succès la simulation de restaurant en français et est prêt(e) pour la sortie scolaire au <strong>Café Bicyclette</strong> !
+              </p>
+
+              <div class="grid sm:grid-cols-3 gap-3 text-left max-w-2xl mx-auto pt-2">
+                <div class="bg-white/90 p-3.5 rounded-2xl border border-[#D5C3A6]">
+                  <div class="text-[11px] font-bold uppercase text-mocha">Étoiles de politesse</div>
+                  <div class="text-xl font-bold text-gold mt-0.5">★ ${state.stars} / 9</div>
+                  <div class="text-xs text-sage font-semibold">Très poli(e) !</div>
+                </div>
+                <div class="bg-white/90 p-3.5 rounded-2xl border border-[#D5C3A6]">
+                  <div class="text-[11px] font-bold uppercase text-mocha">Repas commandé</div>
+                  <div class="text-sm font-bold text-espresso mt-0.5">${state.selectedMeal.emoji} ${state.selectedMeal.name}</div>
+                  <div class="text-xs text-mocha">${state.selectedDessert ? '+ ' + state.selectedDessert.name : 'Sans dessert'}</div>
+                </div>
+                <div class="bg-white/90 p-3.5 rounded-2xl border border-[#D5C3A6]">
+                  <div class="text-[11px] font-bold uppercase text-mocha">Total de l’addition</div>
+                  <div class="text-xl font-bold text-burgundy mt-0.5">${total.toFixed(2).replace('.', ',')} $</div>
+                  <div class="text-xs text-mocha">Serveur : ${state.serverName}</div>
+                </div>
+              </div>
+
+              <div class="bg-white/80 rounded-2xl p-4 border border-[#D5C3A6] max-w-2xl mx-auto text-left">
+                <div class="text-xs font-bold uppercase tracking-wider text-burgundy mb-2">🗣️ Phrases pratiquées en français :</div>
+                <ul class="text-xs sm:text-sm text-espresso space-y-1">
+                  ${state.orderedPhrases.map(p => `<li>• « ${p} »</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="pt-2 text-xs text-mocha/80 flex items-center justify-between max-w-2xl mx-auto border-t border-[#D5C3A6]">
+                <span>La Cité Francophone • Edmonton</span>
+                <span>Date : ${new Date().toLocaleDateString('fr-CA')}</span>
+              </div>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button onclick="window.print()"
+                class="btn-bistro px-6 py-3.5 rounded-2xl bg-burgundy text-cream font-bold text-sm shadow-lg flex items-center gap-2">
+                <span>🖨️</span> <span>Imprimer / Sauvegarder mon diplôme</span>
+              </button>
+              <button onclick="resetGame()"
+                class="btn-bistro px-6 py-3.5 rounded-2xl bg-parchment hover:bg-[#E7D8BE] border-2 border-[#CBB898] text-espresso font-bold text-sm">
+                🔄 Rejouer avec un autre repas
+              </button>
+            </div>
+          </div>
+        `;
+        speakFrench(goodbye, document.getElementById('server-speak-btn'), true);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. DIALOGUE CHOICE RENDERER & HANDLER
+    // ---------------------------------------------------------
+    let pendingNextCallback = null;
+
+    function renderDialogueChoice(frText, enText, isCorrect, starReward, feedbackText, onSuccess) {
+      const id = 'choice_' + Math.random().toString(36).slice(2, 9);
+      const audioBtnId = 'aud_' + id;
+      window[id] = () => {
+        speakFrench(frText, document.getElementById(audioBtnId));
+        const fb = document.getElementById('feedback-box');
+        if (isCorrect) {
+          recordPhrase(frText);
+          addStars(starReward);
+          pendingNextCallback = onSuccess;
+          fb.innerHTML = `
+            <div class="p-4 rounded-2xl bg-sage/15 border-2 border-sage flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop">
+              <div class="text-sm font-bold text-espresso">✅ ${feedbackText}</div>
+              <button onclick="pendingNextCallback && pendingNextCallback()"
+                class="btn-bistro shrink-0 px-5 py-2.5 rounded-xl bg-sage text-white font-bold text-sm shadow">
+                Continuer →
+              </button>
+            </div>
+          `;
+        } else {
+          fb.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-amber-100 border-2 border-amber-400 text-sm font-semibold text-amber-950 animate-pop">
+              💡 ${feedbackText}
+            </div>
+          `;
+        }
+      };
+
+      return `
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window['${id}']()"
+            class="btn-bistro flex-1 p-3.5 rounded-2xl border-2 border-[#D5C3A6] hover:border-burgundy bg-white text-left transition">
+            <div class="font-bold text-espresso text-sm sm:text-base">« ${frText} »</div>
+            <div class="help-en text-xs text-bistroBlue mt-0.5">${enText}</div>
+          </button>
+          <button id="${audioBtnId}" type="button" onclick="speakFrench('${frText.replace(/'/g, "\\'")}', this)"
+            class="btn-bistro shrink-0 w-11 h-11 rounded-2xl bg-parchment hover:bg-gold/30 border border-[#D5C3A6] flex items-center justify-center" title="Écouter">
+            🔊
+          </button>
+        </div>
+      `;
+    }
+
+    function resetGame() {
+      stopAllAudio();
+      state.stage = 0;
+      state.subStep = 0;
+      state.stars = 0;
+      state.drink = null;
+      state.selectedMeal = null;
+      state.selectedMealOption = null;
+      state.selectedDessert = null;
+      state.selectedFlavour = null;
+      state.orderedPhrases = [];
+      state.bitesTaken = 0;
+      state.tableFavorDone = false;
+
+      document.getElementById('hud-stars').textContent = '0';
+      document.getElementById('simulation-container').classList.add('hidden');
+      document.getElementById('progress-container').classList.add('hidden');
+      document.getElementById('diet-banner').classList.add('hidden');
+      document.getElementById('stage-0').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Boot app
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
